@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-Ustaz — AI ассистент преподавателя</title>
 
+<<<<<<< HEAD
   <!-- Библиотеки для красивого отображения Markdown и защиты HTML -->
   <script src="[https://cdn.jsdelivr.net/npm/marked/marked.min.js](https://cdn.jsdelivr.net/npm/marked/marked.min.js)"></script>
   <script src="[https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js](https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js)"></script>
+=======
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 
   <style>
     * {
@@ -162,8 +168,14 @@
       resize: vertical;
     }
 
-    .btn {
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 14px;
+    }
+
+    .btn {
       border: 0;
       background: #6558d8;
       color: #fff;
@@ -186,21 +198,256 @@
     .secondary {
       background: #edf0f7;
       color: #283044;
-      margin-left: 7px;
     }
 
     .secondary:hover {
       background: #e1e5ee;
     }
 
+<<<<<<< HEAD
     /* Контейнер результата */
+=======
+    .success {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .success:hover {
+      background: #15803d;
+    }
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     .result {
       margin-top: 18px;
       background: #ffffff;
       border: 1px solid #e4e7ef;
       border-radius: 16px;
+<<<<<<< HEAD
       padding: 24px;
       line-height: 1.65;
+=======
+      padding: 28px 32px;
+      line-height: 1.7;
+    }
+
+    /* Просмотрщик слайдов */
+    .slide-viewer {
+      margin-top: 18px;
+      border: 1px solid #e4e7ef;
+      border-radius: 18px;
+      background: #f8f9fc;
+      padding: 20px;
+    }
+
+    .slide-stage {
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #dce1ec;
+      box-shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .slide-stage.title-slide {
+      background: linear-gradient(135deg, #272159 0%, #5245ba 100%);
+      color: #ffffff;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .slide-stage.title-slide .slide-kicker {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+
+    .slide-stage.title-slide h2 {
+      font-size: 32px;
+      margin: 0 0 16px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .slide-stage.title-slide .slide-meta {
+      font-size: 15px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .slide-header {
+      border-bottom: 2px solid #eeeaff;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .slide-header h3 {
+      margin: 0;
+      font-size: 24px;
+      color: #272159;
+    }
+
+    .slide-bullets {
+      margin: 0;
+      padding-left: 24px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #1f2937;
+      flex-grow: 1;
+    }
+
+    .slide-bullets li {
+      margin-bottom: 10px;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #7c8492;
+      border-top: 1px solid #f0f2f7;
+      padding-top: 10px;
+      margin-top: 14px;
+    }
+
+    .slide-notes {
+      margin-top: 14px;
+      background: #fff;
+      border-left: 4px solid #6558d8;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    /* Markdown стили */
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      color: #172033;
+      margin-top: 1.4em;
+      margin-bottom: 0.6em;
+      line-height: 1.3;
+    }
+
+    .markdown-body h1:first-child,
+    .markdown-body h2:first-child,
+    .markdown-body h3:first-child,
+    .markdown-body p:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body h1 {
+      font-size: 24px;
+      text-align: center;
+      border-bottom: 2px solid #eeeaff;
+      padding-bottom: 10px;
+    }
+
+    .markdown-body h2 {
+      font-size: 20px;
+      border-bottom: 1px solid #f0f2f7;
+      padding-bottom: 5px;
+    }
+
+    .markdown-body h3 {
+      font-size: 17px;
+      color: #463ba8;
+    }
+
+    .markdown-body p {
+      margin: 0.7em 0;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+      padding-left: 22px;
+      margin: 0.6em 0;
+    }
+
+    .markdown-body li {
+      margin-bottom: 6px;
+    }
+
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid #e4e7ef;
+      margin: 20px 0;
+    }
+
+    .markdown-body blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #f5f3ff;
+      border-left: 4px solid #6558d8;
+      border-radius: 0 8px 8px 0;
+      color: #363062;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid #cfd6e4;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      background: #f1effd;
+      color: #2f276e;
+      font-weight: 700;
+    }
+
+    .markdown-body tr:nth-child(even) td {
+      background: #fafbfe;
+    }
+
+    .markdown-body code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background: #eef1f8;
+      color: #c7254e;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .markdown-body pre {
+      background: #1e2433;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     }
 
     /* Красивое оформление Markdown внутри ответа ИИ */
@@ -374,6 +621,19 @@
         font-size: 32px;
       }
 
+<<<<<<< HEAD
+=======
+      .result {
+        padding: 18px;
+      }
+
+      .slide-stage {
+        padding: 20px;
+        aspect-ratio: auto;
+        min-height: 300px;
+      }
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
       .chat-ai {
         margin-right: 0;
       }
@@ -412,14 +672,20 @@
     </h1>
 
     <p id="heroText">
+<<<<<<< HEAD
       Создавайте планы занятий, практические работы,
       тесты и критерии оценивания с помощью AI.
+=======
+      Создавайте подробные методические разработки, презентации к уроку,
+      практические работы, тесты и критерии оценивания по стандарту ТиПО.
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     </p>
   </section>
 
   <div class="grid">
     <div class="card" data-tool="plan">
       <div class="i">📚</div>
+<<<<<<< HEAD
       <h3>План занятия</h3>
       <p>Структура занятия и результаты обучения.</p>
     </div>
@@ -440,18 +706,55 @@
       <div class="i">🎯</div>
       <h3>Оценивание</h3>
       <p>Критерии и дескрипторы.</p>
+=======
+      <h3>Методичка / План урока</h3>
+      <p>Полная методическая разработка занятия на 90 мин.</p>
+    </div>
+
+    <div class="card" data-tool="slides">
+      <div class="i">📊</div>
+      <h3>Презентация</h3>
+      <p>Слайды с предпросмотром и скачиванием в PowerPoint (.pptx).</p>
+    </div>
+
+    <div class="card" data-tool="lab">
+      <div class="i">🧪</div>
+      <h3>Практическая работа</h3>
+      <p>Методические указания, задания и дескрипторы.</p>
+    </div>
+
+    <div class="card" data-tool="test">
+      <div class="i">📝</div>
+      <h3>Тест</h3>
+      <p>Контрольные вопросы и ключ ответов.</p>
+    </div>
+
+    <div class="card" data-tool="criteria">
+      <div class="i">🎯</div>
+      <h3>Оценивание</h3>
+      <p>Лист оценивания, критерии и дескрипторы.</p>
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     </div>
 
     <div class="card" data-tool="explain">
       <div class="i">👨‍🎓</div>
+<<<<<<< HEAD
       <h3>Объяснить студенту</h3>
       <p>Простое объяснение сложной темы.</p>
+=======
+      <h3>Конспект для студентов</h3>
+      <p>Подробное и доступное объяснение сложной темы.</p>
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     </div>
 
     <div class="card" data-tool="chat">
       <div class="i">💬</div>
       <h3>AI-чат</h3>
+<<<<<<< HEAD
       <p>Универсальный помощник преподавателя.</p>
+=======
+      <p>Универсальный методический помощник.</p>
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     </div>
   </div>
 
@@ -462,6 +765,7 @@
 
     <div id="form"></div>
 
+<<<<<<< HEAD
     <button id="generateBtn" class="btn">
       ✨ Создать
     </button>
@@ -488,6 +792,56 @@
       </button>
     </div>
 
+=======
+    <div class="actions" id="docActions">
+      <button id="generateBtn" class="btn">
+        ✨ Сформировать
+      </button>
+
+      <button id="downloadPptxBtn" class="btn success" hidden>
+        📥 Скачать PowerPoint (.pptx)
+      </button>
+
+      <button id="expandBtn" class="btn secondary" hidden>
+        ➕ Расписать теорию подробнее
+      </button>
+
+      <button id="copyBtn" class="btn secondary">
+        📋 Копировать текст
+      </button>
+    </div>
+
+    <div id="result" class="result markdown-body" hidden></div>
+
+    <div id="slideViewer" class="slide-viewer" hidden>
+      <div id="slideStage" class="slide-stage"></div>
+      <div id="slideNotes" class="slide-notes"></div>
+      <div class="slide-controls">
+        <button id="prevSlideBtn" class="btn secondary" style="margin:0">◀ Назад</button>
+        <span id="slideCounter" style="font-weight:700;color:#272159">Слайд 1 из 1</span>
+        <button id="nextSlideBtn" class="btn secondary" style="margin:0">Вперёд ▶</button>
+      </div>
+    </div>
+
+    <div id="chatBox" class="chat" hidden></div>
+
+    <div id="chatInputArea" hidden style="margin-top: 12px;">
+      <label>
+        Ваш запрос
+        <textarea
+          id="chatMessage"
+          placeholder="Например: составь методические рекомендации по теме DOM (Ctrl + Enter для отправки)"
+        ></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="sendBtn" class="btn">
+          🚀 Отправить
+        </button>
+      </div>
+    </div>
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     <div id="status" class="status"></div>
   </section>
 
@@ -498,6 +852,7 @@
 </main>
 
 <script>
+<<<<<<< HEAD
 const WORKER_URL = "[https://ai-ustaz-chat.abaeva-shahizat.workers.dev/](https://ai-ustaz-chat.abaeva-shahizat.workers.dev/)";
 
 let currentTool = "";
@@ -509,17 +864,50 @@ const titles = {
   test: "📝 Тест",
   criteria: "🎯 Критерии оценивания",
   explain: "👨‍🎓 Объяснить студенту",
+=======
+const WORKER_URL = "https://ai-ustaz-chat.abaeva-shahizat.workers.dev/";
+
+let currentTool = "";
+let chatHistory = [];
+let lastRawMarkdown = "";
+let slidesData = [];
+let currentSlideIndex = 0;
+
+const titles = {
+  plan: "📚 Методическая разработка занятия (Поурочный план)",
+  slides: "📊 Генератор презентации к занятию (.pptx)",
+  lab: "🧪 Методические указания к практической работе",
+  test: "📝 Контрольно-измерительный тест",
+  criteria: "🎯 Критерии и дескрипторы оценивания",
+  explain: "👨‍🎓 Учебно-методический конспект по теме",
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
   chat: "💬 AI-чат"
 };
 
 const panel = document.getElementById("panel");
 const title = document.getElementById("title");
 const form = document.getElementById("form");
+<<<<<<< HEAD
 const result = document.getElementById("result");
+=======
+const docActions = document.getElementById("docActions");
+const result = document.getElementById("result");
+const slideViewer = document.getElementById("slideViewer");
+const slideStage = document.getElementById("slideStage");
+const slideNotes = document.getElementById("slideNotes");
+const slideCounter = document.getElementById("slideCounter");
+const prevSlideBtn = document.getElementById("prevSlideBtn");
+const nextSlideBtn = document.getElementById("nextSlideBtn");
+const downloadPptxBtn = document.getElementById("downloadPptxBtn");
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 const chatBox = document.getElementById("chatBox");
 const chatInputArea = document.getElementById("chatInputArea");
 const chatMessage = document.getElementById("chatMessage");
 const generateBtn = document.getElementById("generateBtn");
+<<<<<<< HEAD
+=======
+const expandBtn = document.getElementById("expandBtn");
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 const sendBtn = document.getElementById("sendBtn");
 const copyBtn = document.getElementById("copyBtn");
 const status = document.getElementById("status");
@@ -527,10 +915,13 @@ const siteLanguage = document.getElementById("siteLanguage");
 const heroTitle = document.getElementById("heroTitle");
 const heroText = document.getElementById("heroText");
 
+<<<<<<< HEAD
 /* =========================
    РЕНДЕР MARKDOWN В HTML
 ========================= */
 
+=======
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 function renderMarkdown(text) {
   if (typeof marked !== "undefined") {
     marked.setOptions({
@@ -544,10 +935,13 @@ function renderMarkdown(text) {
   }
   return text;
 }
+<<<<<<< HEAD
 
 /* =========================
    КАРТОЧКИ
 ========================= */
+=======
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 
 document.querySelectorAll(".card").forEach(card => {
   card.addEventListener("click", () => {
@@ -555,16 +949,20 @@ document.querySelectorAll(".card").forEach(card => {
   });
 });
 
+<<<<<<< HEAD
 /* =========================
    ОТКРЫТИЕ ИНСТРУМЕНТА
 ========================= */
 
+=======
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 function openTool(type) {
   currentTool = type;
   panel.classList.add("show");
   title.textContent = titles[type];
   form.innerHTML = "";
   result.hidden = true;
+<<<<<<< HEAD
   chatBox.hidden = true;
   chatInputArea.hidden = true;
   status.textContent = "";
@@ -572,22 +970,50 @@ function openTool(type) {
   if (type === "chat") {
     generateBtn.style.display = "none";
     copyBtn.style.display = "none";
+=======
+  slideViewer.hidden = true;
+  downloadPptxBtn.hidden = true;
+  expandBtn.hidden = true;
+  chatBox.hidden = true;
+  chatInputArea.hidden = true;
+  status.textContent = "";
+  lastRawMarkdown = "";
+  slidesData = [];
+  currentSlideIndex = 0;
+
+  if (type === "chat") {
+    docActions.style.display = "none";
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
     chatBox.hidden = false;
     chatInputArea.hidden = false;
 
     if (chatHistory.length === 0) {
       addMessage(
         "ai",
+<<<<<<< HEAD
         "Здравствуйте! 👋 Я **AI-Ustaz**.\n\nНапишите свой вопрос, и я помогу подготовить материалы для занятий."
       );
     }
   } else {
     generateBtn.style.display = "inline-block";
     copyBtn.style.display = "inline-block";
+=======
+        "Здравствуйте! 👋 Я **AI-Ustaz**.\n\nНапишите свой запрос, и я подготовлю подробный методический материал."
+      );
+    }
+  } else {
+    docActions.style.display = "flex";
+    copyBtn.hidden = (type === "slides");
+    generateBtn.textContent = type === "slides" ? "✨ Создать презентацию" : "✨ Сформировать документ";
+
+    const savedCollege = localStorage.getItem("ustaz_college") || "";
+    const savedTeacher = localStorage.getItem("ustaz_teacher") || "";
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 
     const base = `
       <div class="row">
         <label>
+<<<<<<< HEAD
           Дисциплина
           <input id="subject" placeholder="Например: JavaScript">
         </label>
@@ -595,17 +1021,55 @@ function openTool(type) {
         <label>
           Тема
           <input id="topic" placeholder="Например: DOM">
+=======
+          Учебное заведение
+          <input
+            id="college"
+            value="${savedCollege.replace(/"/g, '&quot;')}"
+            placeholder="Например: Петропавловский колледж машиностроения и транспорта им. Б. Ашимова"
+          >
+        </label>
+
+        <label>
+          Преподаватель (ФИО)
+          <input
+            id="teacher"
+            value="${savedTeacher.replace(/"/g, '&quot;')}"
+            placeholder="Например: Абаева Ш.Т."
+          >
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
         </label>
       </div>
 
       <div class="row" style="margin-top:12px">
         <label>
+<<<<<<< HEAD
           Курс
           <input id="course" placeholder="3 курс">
         </label>
 
         <label>
           Язык
+=======
+          Дисциплина / Модуль
+          <input id="subject" placeholder="Например: Разработка мобильных приложений">
+        </label>
+
+        <label>
+          Тема занятия
+          <input id="topic" placeholder="Например: Работа с DOM в JavaScript">
+        </label>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <label>
+          Курс / Группа
+          <input id="course" placeholder="Например: 3 курс, группа ИС-31">
+        </label>
+
+        <label>
+          Язык документа
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
           <select id="language">
             <option value="Русский">Русский</option>
             <option value="Қазақша">Қазақша</option>
@@ -616,13 +1080,29 @@ function openTool(type) {
 
     let extra = "";
 
+<<<<<<< HEAD
     if (type === "explain") {
       extra = `
         <label style="display:block;margin-top:12px">
           Что нужно объяснить
+=======
+    if (type === "slides") {
+      extra = `
+        <label style="display:block;margin-top:12px">
+          Количество слайдов
+          <input id="slideCount" type="number" min="4" max="20" value="8">
+        </label>
+      `;
+    }
+
+    if (type === "explain") {
+      extra = `
+        <label style="display:block;margin-top:12px">
+          Дополнительные пожелания к конспекту
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
           <textarea
             id="question"
-            placeholder="Например: объясни тему DOM простыми словами"
+            placeholder="Например: добавь больше примеров из реальной практики и разбор частых ошибок"
           ></textarea>
         </label>
       `;
@@ -632,7 +1112,11 @@ function openTool(type) {
       extra = `
         <label style="display:block;margin-top:12px">
           Количество вопросов
+<<<<<<< HEAD
           <input id="count" type="number" min="1" max="50" value="10">
+=======
+          <input id="count" type="number" min="1" max="50" value="15">
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
         </label>
       `;
     }
@@ -643,19 +1127,25 @@ function openTool(type) {
   panel.scrollIntoView({ behavior: "smooth" });
 }
 
+<<<<<<< HEAD
 /* =========================
    ПОЛУЧЕНИЕ ЗНАЧЕНИЯ
 ========================= */
 
+=======
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 function getValue(id) {
   const element = document.getElementById(id);
   return element ? element.value.trim() : "";
 }
 
+<<<<<<< HEAD
 /* =========================
    WORKER
 ========================= */
 
+=======
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 async function callWorker(message) {
   const response = await fetch(WORKER_URL, {
     method: "POST",
@@ -668,6 +1158,7 @@ async function callWorker(message) {
   });
 
   const text = await response.text();
+<<<<<<< HEAD
   let data;
 
   try {
@@ -680,6 +1171,23 @@ async function callWorker(message) {
     throw new Error(data.error || "Ошибка Worker: " + response.status);
   }
 
+=======
+  if (!text.trim()) {
+    throw new Error("Сервер вернул пустой ответ (HTTP " + response.status + ").");
+  }
+
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    throw new Error("Worker вернул неправильный ответ:\n" + text);
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || "Ошибка Worker: " + response.status);
+  }
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
   return (
     data.answer ||
     data.response ||
@@ -689,6 +1197,7 @@ async function callWorker(message) {
   );
 }
 
+<<<<<<< HEAD
 /* =========================
    PROMPT
 ========================= */
@@ -703,12 +1212,32 @@ function buildPrompt() {
     return `
 Ты — AI-Ustaz, помощник преподавателя колледжа (ТиПО).
 Создай подробный поурочный план занятия. Без лишних вступительных фраз сразу переходи к делу.
+=======
+function buildPrompt() {
+  const college = getValue("college") || "КГКП «Колледж»";
+  const teacher = getValue("teacher") || "________________";
+  const subject = getValue("subject") || "не указана";
+  const topic = getValue("topic") || "не указана";
+  const course = getValue("course") || "3 курс";
+  const language = getValue("language") || "Русский";
 
+  if (getValue("college")) localStorage.setItem("ustaz_college", getValue("college"));
+  if (getValue("teacher")) localStorage.setItem("ustaz_teacher", getValue("teacher"));
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
+
+  if (currentTool === "slides") {
+    const slideCount = getValue("slideCount") || "8";
+    return `
+Создай структуру учебной презентации для занятия в колледже (ТиПО) строго в формате JSON без какого-либо текста до или после JSON.
+Учебное заведение: ${college}
 Дисциплина: ${subject}
+Курс/группа: ${course}
 Тема: ${topic}
-Курс: ${course}
+Преподаватель: ${teacher}
 Язык: ${language}
+Всего слайдов: ${slideCount} (первый слайд обязательно титульный, последний — выводы и контрольные вопросы/домашнее задание).
 
+<<<<<<< HEAD
 Включи:
 1. Цель занятия
 2. Результаты обучения (Знать, Уметь, Владеть)
@@ -720,19 +1249,80 @@ function buildPrompt() {
 8. Домашнее задание
 
 Ответ должен быть четко структурированным и удобным для преподавателя.
+=======
+Верни ТОЛЬКО валидный JSON-массив объектов по следующему шаблону:
+[
+  {
+    "type": "title",
+    "title": "${topic}",
+    "subtitle": "Дисциплина: ${subject} | ${course}",
+    "meta": "${college} · Преподаватель: ${teacher}",
+    "notes": "Приветствие группы, объявление темы и целей занятия."
+  },
+  {
+    "type": "content",
+    "title": "Заголовок слайда",
+    "bullets": [
+      "Краткий и емкий тезис 1",
+      "Краткий и емкий тезис 2",
+      "Краткий и емкий тезис 3"
+    ],
+    "notes": "Подробный комментарий для преподавателя, что сказать студентам на этом слайде."
+  }
+]
 `;
   }
 
+  const docHeaderInstruction = `
+Обязательно начни документ с официального блока-шапки в виде Markdown-таблицы (Паспорт документа):
+| Параметр | Данные |
+|---|---|
+| **Учебное заведение** | ${college} |
+| **Дисциплина / Модуль** | ${subject} |
+| **Курс / Группа** | ${course} |
+| **Тема** | ${topic} |
+| **Преподаватель** | ${teacher} |
+
+Сразу после шапки начинай основную часть документа без приветствий и вступительных фраз. Пиши содержательно и структурированно, как готовую методичку для преподавателя колледжа (ТиПО).
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
+`;
+  }
+
+<<<<<<< HEAD
   if (currentTool === "lab") {
     return `
 Ты — AI-Ustaz, помощник преподавателя колледжа.
 Создай практическую работу. Без лишних вступительных фраз сразу переходи к делу.
+=======
+  if (currentTool === "plan") {
+    return `
+Создай развернутую учебно-методическую разработку (поурочный план-конспект занятия на 90 минут) для колледжа (ТиПО).
+Язык документа: ${language}.
 
-Дисциплина: ${subject}
-Тема: ${topic}
-Курс: ${course}
-Язык: ${language}
+${docHeaderInstruction}
 
+# МЕТОДИЧЕСКАЯ РАЗРАБОТКА ЗАНЯТИЯ
+
+1. **Общие сведения о занятии:**
+   - Тип занятия (комбинированный / практический / изучение нового материала)
+   - Методы и педагогические технологии обучения
+   - Материально-техническое и дидактическое оснащение
+
+2. **Цели и задачи занятия:**
+   - Образовательная цель
+   - Развивающая цель
+   - Воспитательная цель
+
+3. **Ожидаемые результаты обучения (РО):**
+   - Студент будет **знать** (развернуто)
+   - Студент будет **уметь** (конкретные навыки)
+   - Студент будет **владеть** (профессиональные компетенции)
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
+
+4. **Технологическая карта (ход занятия на 90 минут):**
+   Оформи подробной таблицей с колонками: *№ | Этап занятия | Время | Содержание деятельности преподавателя | Содержание деятельности студентов | Форма контроля*.
+
+<<<<<<< HEAD
 Включи:
 1. Цель работы
 2. Ожидаемые результаты
@@ -812,10 +1402,108 @@ ${question}
 `;
   }
 
+=======
+5. **Теоретический конспект (опорный материал для лекции преподавателя):**
+   Подробно раскрой основные понятия, классификации, примеры кода или расчетов и пояснения сложных моментов.
+
+6. **Практическая часть (задание для закрепления на уроке):**
+   - Подробная инструкция выполнения задания для студентов
+   - Ожидаемый результат / образец выполнения
+
+7. **Контрольно-оценочный блок:**
+   - Вопросы для фронтального опроса или мини-теста (с ответами)
+   - Таблица критериев оценивания и дескрипторов на 100 баллов
+
+8. **Рефлексия и домашнее задание:**
+   - Прием рефлексии
+   - Базовое и творческое/уровневое домашнее задание
+`;
+  }
+
+  if (currentTool === "lab") {
+    return `
+Создай подробные методические указания к проведению практической / лабораторной работы для студентов колледжа (ТиПО).
+Язык документа: ${language}.
+
+${docHeaderInstruction}
+
+# МЕТОДИЧЕСКИЕ УКАЗАНИЯ К ПРАКТИЧЕСКОЙ РАБОТЕ
+
+1. **Цель работы и формируемые компетенции**
+2. **Оборудование, программное обеспечение и рабочее место**
+3. **Теоретические сведения (с примерами и пояснениями):** напиши полноценный теоретический справочник по теме, достаточный для выполнения работы.
+4. **Инструктаж по технике безопасности и организации рабочего места**
+5. **Подробный порядок выполнения работы (пошаговая инструкция с примерами выполнения)**
+6. **Варианты индивидуальных заданий (минимум 3–5 вариантов разного уровня сложности)**
+7. **Требования к оформлению отчета**
+8. **Контрольные вопросы для защиты работы (8–10 вопросов)**
+9. **Критерии оценивания и дескрипторы (таблица на 100 баллов с переводом в оценки 5, 4, 3, 2)**
+`;
+  }
+
+  if (currentTool === "test") {
+    const count = getValue("count") || "15";
+
+    return `
+Создай контрольно-измерительный тест для проверки знаний студентов колледжа.
+Язык документа: ${language}.
+Количество вопросов: ${count}.
+
+${docHeaderInstruction}
+
+# КОНТРОЛЬНО-ИЗМЕРИТЕЛЬНЫЙ ТЕСТ
+
+Требования к оформлению:
+- Вопросы должны охватывать как базовую теорию, так и практическое применение знаний.
+- Каждый вопрос имеет 4 варианта ответа (А, Б, В, Г), из которых только один верный.
+- В конце документа оформи **Ключ правильных ответов** и **Шкалу оценивания** в виде аккуратных таблиц.
+`;
+  }
+
+  if (currentTool === "criteria") {
+    return `
+Создай подробный лист оценивания с критериями и дескрипторами для занятия в колледже (ТиПО).
+Язык документа: ${language}.
+
+${docHeaderInstruction}
+
+# ЛИСТ ОЦЕНИВАНИЯ УЧЕБНЫХ ДОСТИЖЕНИЙ
+
+Требования:
+- Разработай детальную критериальную таблицу на 100 баллов (Критерий | Показатели / Дескрипторы по уровням выполнения | Максимальный балл).
+- Добавь таблицу перевода баллов в 5-балльную систему оценки (Отлично, Хорошо, Удовлетворительно, Неудовлетворительно) с описанием уровня освоения материала для каждой оценки.
+- Добавь методические рекомендации для преподавателя по проведению формативного и суммативного оценивания.
+`;
+  }
+
+  if (currentTool === "explain") {
+    const question = getValue("question") || "Подготовь полный опорный конспект по теме.";
+
+    return `
+Создай подробный учебно-методический конспект (опорный материал для преподавателя и студентов колледжа).
+Язык документа: ${language}.
+Дополнительные пожелания: ${question}.
+
+${docHeaderInstruction}
+
+# УЧЕБНО-МЕТОДИЧЕСКИЙ КОНСПЕКТ
+
+Включи подробные разделы:
+1. **Введение и актуальность темы**
+2. **Основные понятия и терминология (глоссарий)**
+3. **Подробное объяснение материала (разбитое на логические подтемы с понятными аналогиями)**
+4. **Разбор практических примеров от простого к сложному**
+5. **Типичные ошибки студентов и способы их предотвращения**
+6. **Вопросы и практические мини-задачи для самопроверки (с разбором решений)**
+`;
+  }
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
   return "";
 }
 
 /* =========================
+<<<<<<< HEAD
    СОЗДАТЬ
 ========================= */
 
@@ -845,6 +1533,222 @@ generateBtn.addEventListener("click", async () => {
    ЧАТ
 ========================= */
 
+=======
+   РЕНДЕР СЛАЙДОВ В БРАУЗЕРЕ
+========================= */
+
+function parseSlidesJson(rawText) {
+  const start = rawText.indexOf("[");
+  const end = rawText.lastIndexOf("]");
+  if (start === -1 || end === -1) {
+    throw new Error("AI не вернул структуру слайдов в формате JSON.");
+  }
+  const cleanJson = rawText.slice(start, end + 1);
+  return JSON.parse(cleanJson);
+}
+
+function renderSlide(index) {
+  if (!slidesData.length) return;
+  currentSlideIndex = Math.max(0, Math.min(index, slidesData.length - 1));
+  const slide = slidesData[currentSlideIndex];
+
+  slideCounter.textContent = `Слайд ${currentSlideIndex + 1} из ${slidesData.length}`;
+  prevSlideBtn.disabled = currentSlideIndex === 0;
+  nextSlideBtn.disabled = currentSlideIndex === slidesData.length - 1;
+
+  if (slide.type === "title" || currentSlideIndex === 0) {
+    slideStage.className = "slide-stage title-slide";
+    slideStage.innerHTML = `
+      <div class="slide-kicker">${escapeHtml(slide.subtitle || "")}</div>
+      <h2>${escapeHtml(slide.title || "")}</h2>
+      <div class="slide-meta">${escapeHtml(slide.meta || "")}</div>
+    `;
+  } else {
+    slideStage.className = "slide-stage";
+    const bulletsHtml = (slide.bullets || [])
+      .map(item => `<li>${escapeHtml(item)}</li>`)
+      .join("");
+
+    slideStage.innerHTML = `
+      <div class="slide-header">
+        <h3>${escapeHtml(slide.title || "")}</h3>
+      </div>
+      <ul class="slide-bullets">
+        ${bulletsHtml}
+      </ul>
+      <div class="slide-footer">
+        <span>${escapeHtml(getValue("subject") || "AI-Ustaz")}</span>
+        <span>${currentSlideIndex + 1} / ${slidesData.length}</span>
+      </div>
+    `;
+  }
+
+  slideNotes.innerHTML = `<strong>🎙 Заметки преподавателю:</strong> ${escapeHtml(slide.notes || "Комментарий отсутствует.")}`;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+prevSlideBtn.addEventListener("click", () => renderSlide(currentSlideIndex - 1));
+nextSlideBtn.addEventListener("click", () => renderSlide(currentSlideIndex + 1));
+
+/* =========================
+   ЭКСПОРТ В POWERPOINT (.PPTX)
+========================= */
+
+downloadPptxBtn.addEventListener("click", async () => {
+  if (!slidesData.length || typeof PptxGenJS === "undefined") {
+    status.textContent = "❌ Библиотека PowerPoint не загружена или слайды пусты.";
+    return;
+  }
+
+  const pptx = new PptxGenJS();
+  pptx.layout = "LAYOUT_16x9";
+  pptx.author = getValue("teacher") || "AI-Ustaz";
+  pptx.title = getValue("topic") || "Презентация";
+
+  slidesData.forEach((slide, idx) => {
+    const s = pptx.addSlide();
+
+    if (slide.type === "title" || idx === 0) {
+      s.background = { color: "272159" };
+      s.addText(slide.subtitle || "", {
+        x: 0.8, y: 1.3, w: 11.7, h: 0.6,
+        fontSize: 16, color: "D4CEFF", align: "center", bold: true
+      });
+      s.addText(slide.title || "", {
+        x: 0.8, y: 2.1, w: 11.7, h: 1.8,
+        fontSize: 34, color: "FFFFFF", align: "center", bold: true
+      });
+      s.addText(slide.meta || "", {
+        x: 0.8, y: 4.3, w: 11.7, h: 0.8,
+        fontSize: 15, color: "E5E7EB", align: "center"
+      });
+    } else {
+      s.background = { color: "FFFFFF" };
+      // Верхняя цветная полоса
+      s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 0.12, fill: { color: "6558D8" } });
+
+      // Заголовок слайда
+      s.addText(slide.title || "", {
+        x: 0.7, y: 0.4, w: 11.9, h: 0.8,
+        fontSize: 24, color: "272159", bold: true
+      });
+
+      // Линия под заголовком
+      s.addShape(pptx.ShapeType.line, { x: 0.7, y: 1.25, w: 11.9, h: 0, line: { color: "E4E7EF", width: 1.5 } });
+
+      // Список тезисов
+      const bullets = (slide.bullets || []).map(text => ({
+        text: text,
+        options: { bullet: true, breakLine: true, paraSpaceAfter: 10 }
+      }));
+
+      s.addText(bullets, {
+        x: 0.8, y: 1.5, w: 11.7, h: 4.9,
+        fontSize: 18, color: "1F2937", valign: "top"
+      });
+
+      // Номер слайда
+      s.addText(`${idx + 1} / ${slidesData.length}`, {
+        x: 11.5, y: 6.9, w: 1.2, h: 0.4,
+        fontSize: 11, color: "7C8492", align: "right"
+      });
+    }
+
+    if (slide.notes) {
+      s.addNotes(slide.notes);
+    }
+  });
+
+  const safeTopic = (getValue("topic") || "presentation").replace(/[^\wа-яА-ЯёЁәіңғүұқөһӘІҢҒҮҰҚӨҺ0-9_-]/g, "_");
+  await pptx.writeFile({ fileName: `AI-Ustaz_${safeTopic}.pptx` });
+  status.textContent = "📥 Файл PowerPoint (.pptx) успешно скачан!";
+});
+
+/* =========================
+   КНОПКА СФОРМИРОВАТЬ
+========================= */
+
+generateBtn.addEventListener("click", async () => {
+  const prompt = buildPrompt();
+  if (!prompt) return;
+
+  result.hidden = true;
+  slideViewer.hidden = true;
+  downloadPptxBtn.hidden = true;
+  expandBtn.hidden = true;
+
+  if (currentTool === "slides") {
+    status.textContent = "⏳ AI-Ustaz создает слайды презентации...";
+  } else {
+    result.hidden = false;
+    result.innerHTML = "<p>⏳ AI-Ustaz формирует методическую разработку...</p>";
+    status.textContent = "Генерация методического документа...";
+  }
+
+  generateBtn.disabled = true;
+
+  try {
+    const answer = await callWorker(prompt);
+
+    if (currentTool === "slides") {
+      slidesData = parseSlidesJson(answer);
+      slideViewer.hidden = false;
+      downloadPptxBtn.hidden = false;
+      renderSlide(0);
+      status.textContent = `✅ Презентация готова (${slidesData.length} слайдов). Можете листать или скачать в .pptx.`;
+    } else {
+      lastRawMarkdown = answer;
+      result.hidden = false;
+      result.innerHTML = renderMarkdown(answer);
+      expandBtn.hidden = false;
+      status.textContent = "✅ Методическая разработка готова.";
+    }
+  } catch (error) {
+    result.hidden = false;
+    result.textContent = "❌ Ошибка:\n\n" + error.message;
+    status.textContent = "Ошибка генерации.";
+    console.error(error);
+  } finally {
+    generateBtn.disabled = false;
+  }
+});
+
+expandBtn.addEventListener("click", async () => {
+  const subject = getValue("subject") || "дисциплине";
+  const topic = getValue("topic") || "теме";
+  const language = getValue("language") || "Русский";
+
+  expandBtn.disabled = true;
+  generateBtn.disabled = true;
+  status.textContent = "⏳ Дописываем подробный лекционный материал...";
+
+  const extraPrompt = `
+Напиши очень подробный, академический лекционный материал (расширенный теоретический блок) для преподавателя колледжа (ТиПО).
+Дисциплина: ${subject}. Тема: ${topic}. Язык: ${language}.
+Включи глубокое объяснение всех понятий, схемы/примеры кода или расчетов, разбор сложных случаев и контрольные вопросы. Без приветствий и шапки — сразу заголовок "## РАСШИРЕННЫЙ ТЕОРЕТИЧЕСКИЙ МАТЕРИАЛ К ЗАНЯТИЮ".
+`;
+
+  try {
+    const extraText = await callWorker(extraPrompt);
+    lastRawMarkdown += "\n\n---\n\n" + extraText;
+    result.innerHTML = renderMarkdown(lastRawMarkdown);
+    status.textContent = "✅ Теоретический блок добавлен в конец методички.";
+  } catch (error) {
+    status.textContent = "❌ Не удалось дополнить: " + error.message;
+  } finally {
+    expandBtn.disabled = false;
+    generateBtn.disabled = false;
+  }
+});
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 sendBtn.addEventListener("click", sendChat);
 
 async function sendChat() {
@@ -854,7 +1758,11 @@ async function sendChat() {
   chatMessage.value = "";
   addMessage("user", message);
 
+<<<<<<< HEAD
   const loading = addMessage("ai", "🤖 AI-Ustaz печатает...");
+=======
+  const loading = addMessage("ai", "🤖 AI-Ustaz готовит развернутый ответ...");
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
   sendBtn.disabled = true;
 
   try {
@@ -864,8 +1772,13 @@ async function sendChat() {
       .join("\n");
 
     const prompt = `
+<<<<<<< HEAD
 Ты — AI-Ustaz, помощник преподавателя колледжа.
 Отвечай понятно, грамотно и практически.
+=======
+Ты — AI-Ustaz, методист и помощник преподавателя колледжа (ТиПО).
+Отвечай подробно, профессионально и структурированно.
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 Если пользователь пишет по-русски — отвечай по-русски.
 Если пользователь пишет по-казахски — отвечай по-казахски.
 
@@ -880,6 +1793,7 @@ ${message}
     loading.remove();
 
     addMessage("ai", answer);
+<<<<<<< HEAD
 
     chatHistory.push({ role: "user", content: message });
     chatHistory.push({ role: "assistant", content: answer });
@@ -896,6 +1810,20 @@ ${message}
    СООБЩЕНИЕ В ЧАТЕ
 ========================= */
 
+=======
+
+    chatHistory.push({ role: "user", content: message });
+    chatHistory.push({ role: "assistant", content: answer });
+  } catch (error) {
+    loading.remove();
+    addMessage("ai", "❌ Ошибка:\n" + error.message);
+    console.error(error);
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 function addMessage(type, text) {
   const message = document.createElement("div");
   message.className = "chat-message " + (type === "user" ? "chat-user" : "chat-ai markdown-body");
@@ -912,6 +1840,7 @@ function addMessage(type, text) {
   return message;
 }
 
+<<<<<<< HEAD
 /* =========================
    КОПИРОВАНИЕ
 ========================= */
@@ -931,6 +1860,19 @@ copyBtn.addEventListener("click", async () => {
    CTRL + ENTER
 ========================= */
 
+=======
+copyBtn.addEventListener("click", async () => {
+  if (result.hidden) return;
+
+  try {
+    await navigator.clipboard.writeText(result.innerText);
+    status.textContent = "📋 Методичка скопирована в буфер обмена (можно вставлять в Word).";
+  } catch (error) {
+    status.textContent = "❌ Не удалось скопировать.";
+  }
+});
+
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
 chatMessage.addEventListener("keydown", event => {
   if (event.key === "Enter" && event.ctrlKey) {
     event.preventDefault();
@@ -938,6 +1880,7 @@ chatMessage.addEventListener("keydown", event => {
   }
 });
 
+<<<<<<< HEAD
 /* =========================
    ЯЗЫК
 ========================= */
@@ -949,6 +1892,15 @@ siteLanguage.addEventListener("change", () => {
   } else {
     heroTitle.textContent = "Интеллектуальный ассистент преподавателя";
     heroText.textContent = "Создавайте планы занятий, практические работы, тесты и критерии оценивания с помощью AI.";
+=======
+siteLanguage.addEventListener("change", () => {
+  if (siteLanguage.value === "kk") {
+    heroTitle.textContent = "Оқытушының интеллектуалды көмекшісі";
+    heroText.textContent = "ТжКБ стандарты бойынша толық әдістемелік әзірлемелер, сабақ презентацияларын, практикалық жұмыстар мен бағалау критерийлерін жасаңыз.";
+  } else {
+    heroTitle.textContent = "Интеллектуальный ассистент преподавателя";
+    heroText.textContent = "Создавайте подробные методические разработки, презентации к уроку, практические работы, тесты и критерии оценивания по стандарту ТиПО.";
+>>>>>>> 27e2a53 (Обновлен шаблон методичек и добавлен генератор презентаций PPTX)
   }
 });
 
