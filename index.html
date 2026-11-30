@@ -1,11 +1,13 @@
 <!doctype html>
-
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>AI-Ustaz — AI ассистент преподавателя</title>
+
+  <!-- Библиотеки для красивого отображения Markdown и защиты HTML -->
+  <script src="[https://cdn.jsdelivr.net/npm/marked/marked.min.js](https://cdn.jsdelivr.net/npm/marked/marked.min.js)"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js](https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js)"></script>
 
   <style>
     * {
@@ -14,7 +16,7 @@
 
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #f5f7fb;
       color: #172033;
     }
@@ -42,10 +44,12 @@
     }
 
     .lang {
-      padding: 9px;
+      padding: 9px 12px;
       border: 1px solid #ddd;
       border-radius: 10px;
       background: #fff;
+      font: inherit;
+      cursor: pointer;
     }
 
     .hero {
@@ -56,20 +60,21 @@
     }
 
     .hero h1 {
-      font-size: 42px;
-      margin: 0 0 10px;
+      font-size: 40px;
+      margin: 10px 0;
     }
 
     .hero p {
       color: #5c6677;
       line-height: 1.6;
+      margin: 0;
     }
 
     .badge {
       display: inline-block;
       background: #e5e0ff;
       color: #5145ad;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
@@ -91,8 +96,9 @@
     }
 
     .card:hover {
-      box-shadow: 0 8px 25px #0001;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
       transform: translateY(-2px);
+      border-color: #c8c1f7;
     }
 
     .card .i {
@@ -144,6 +150,13 @@
       font: inherit;
     }
 
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #6558d8;
+    }
+
     textarea {
       min-height: 115px;
       resize: vertical;
@@ -158,6 +171,7 @@
       padding: 12px 17px;
       font-weight: 700;
       cursor: pointer;
+      transition: .15s;
     }
 
     .btn:hover {
@@ -179,42 +193,159 @@
       background: #e1e5ee;
     }
 
+    /* Контейнер результата */
     .result {
       margin-top: 18px;
-      background: #f7f8fb;
-      border-radius: 15px;
-      padding: 17px;
-      line-height: 1.6;
-      white-space: pre-wrap;
+      background: #ffffff;
+      border: 1px solid #e4e7ef;
+      border-radius: 16px;
+      padding: 24px;
+      line-height: 1.65;
     }
 
+    /* Красивое оформление Markdown внутри ответа ИИ */
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      color: #172033;
+      margin-top: 1.3em;
+      margin-bottom: 0.5em;
+      line-height: 1.3;
+    }
+
+    .markdown-body h1:first-child,
+    .markdown-body h2:first-child,
+    .markdown-body h3:first-child,
+    .markdown-body p:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body h1 {
+      font-size: 24px;
+      border-bottom: 2px solid #eeeaff;
+      padding-bottom: 8px;
+    }
+
+    .markdown-body h2 {
+      font-size: 20px;
+    }
+
+    .markdown-body h3 {
+      font-size: 17px;
+      color: #463ba8;
+    }
+
+    .markdown-body p {
+      margin: 0.7em 0;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+      padding-left: 22px;
+      margin: 0.6em 0;
+    }
+
+    .markdown-body li {
+      margin-bottom: 5px;
+    }
+
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid #e4e7ef;
+      margin: 18px 0;
+    }
+
+    .markdown-body blockquote {
+      margin: 12px 0;
+      padding: 10px 16px;
+      background: #f5f3ff;
+      border-left: 4px solid #6558d8;
+      border-radius: 0 8px 8px 0;
+      color: #363062;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid #dce1ec;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      background: #f1effd;
+      color: #2f276e;
+      font-weight: 700;
+    }
+
+    .markdown-body tr:nth-child(even) td {
+      background: #fafbfe;
+    }
+
+    .markdown-body code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background: #eef1f8;
+      color: #c7254e;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .markdown-body pre {
+      background: #1e2433;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* Чат */
     .chat {
       margin-top: 18px;
       background: #f7f8fb;
       border-radius: 17px;
       padding: 15px;
-      max-height: 500px;
+      max-height: 520px;
       overflow-y: auto;
     }
 
     .chat-message {
       margin-bottom: 12px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: 14px;
       line-height: 1.55;
-      white-space: pre-wrap;
     }
 
     .chat-user {
       background: #6558d8;
       color: white;
       margin-left: 15%;
+      white-space: pre-wrap;
     }
 
     .chat-ai {
       background: white;
       border: 1px solid #e4e7ef;
-      margin-right: 10%;
+      margin-right: 6%;
     }
 
     .status {
@@ -240,7 +371,11 @@
       }
 
       .hero h1 {
-        font-size: 34px;
+        font-size: 32px;
+      }
+
+      .chat-ai {
+        margin-right: 0;
       }
     }
 
@@ -250,7 +385,6 @@
       }
     }
   </style>
-
 </head>
 
 <body>
@@ -258,127 +392,103 @@
 <main class="wrap">
 
   <div class="top">
+    <div class="logo">
+      🤖 AI-<b>Ustaz</b>
+    </div>
 
-
-<div class="logo">
-  🤖 AI-<b>Ustaz</b>
-</div>
-
-<select class="lang" id="siteLanguage">
-  <option value="ru">Русский</option>
-  <option value="kk">Қазақша</option>
-</select>
-
-
+    <select class="lang" id="siteLanguage">
+      <option value="ru">Русский</option>
+      <option value="kk">Қазақша</option>
+    </select>
   </div>
 
   <section class="hero">
+    <span class="badge">
+      AI-Ustaz · 2026
+    </span>
 
+    <h1 id="heroTitle">
+      Интеллектуальный ассистент преподавателя
+    </h1>
 
-<span class="badge">
-  AI-Ustaz · 2026
-</span>
-
-<h1 id="heroTitle">
-  Интеллектуальный ассистент преподавателя
-</h1>
-
-<p id="heroText">
-  Создавайте планы занятий, практические работы,
-  тесты и критерии оценивания с помощью AI.
-</p>
-
-
+    <p id="heroText">
+      Создавайте планы занятий, практические работы,
+      тесты и критерии оценивания с помощью AI.
+    </p>
   </section>
 
   <div class="grid">
+    <div class="card" data-tool="plan">
+      <div class="i">📚</div>
+      <h3>План занятия</h3>
+      <p>Структура занятия и результаты обучения.</p>
+    </div>
 
-<div class="card" data-tool="plan">
-  <div class="i">📚</div>
-  <h3>План занятия</h3>
-  <p>Структура занятия и результаты обучения.</p>
-</div>
+    <div class="card" data-tool="lab">
+      <div class="i">🧪</div>
+      <h3>Практическая работа</h3>
+      <p>Задания, теория и критерии.</p>
+    </div>
 
-<div class="card" data-tool="lab">
-  <div class="i">🧪</div>
-  <h3>Практическая работа</h3>
-  <p>Задания, теория и критерии.</p>
-</div>
+    <div class="card" data-tool="test">
+      <div class="i">📝</div>
+      <h3>Тест</h3>
+      <p>Вопросы и варианты ответов.</p>
+    </div>
 
-<div class="card" data-tool="test">
-  <div class="i">📝</div>
-  <h3>Тест</h3>
-  <p>Вопросы и варианты ответов.</p>
-</div>
+    <div class="card" data-tool="criteria">
+      <div class="i">🎯</div>
+      <h3>Оценивание</h3>
+      <p>Критерии и дескрипторы.</p>
+    </div>
 
-<div class="card" data-tool="criteria">
-  <div class="i">🎯</div>
-  <h3>Оценивание</h3>
-  <p>Критерии и дескрипторы.</p>
-</div>
+    <div class="card" data-tool="explain">
+      <div class="i">👨‍🎓</div>
+      <h3>Объяснить студенту</h3>
+      <p>Простое объяснение сложной темы.</p>
+    </div>
 
-<div class="card" data-tool="explain">
-  <div class="i">👨‍🎓</div>
-  <h3>Объяснить студенту</h3>
-  <p>Простое объяснение сложной темы.</p>
-</div>
-
-<div class="card" data-tool="chat">
-  <div class="i">💬</div>
-  <h3>AI-чат</h3>
-  <p>Универсальный помощник преподавателя.</p>
-</div>
-
-
+    <div class="card" data-tool="chat">
+      <div class="i">💬</div>
+      <h3>AI-чат</h3>
+      <p>Универсальный помощник преподавателя.</p>
+    </div>
   </div>
 
   <section id="panel" class="panel">
+    <h2 id="title">
+      AI-инструмент
+    </h2>
 
+    <div id="form"></div>
 
-<h2 id="title">
-  AI-инструмент
-</h2>
+    <button id="generateBtn" class="btn">
+      ✨ Создать
+    </button>
 
-<div id="form"></div>
+    <button id="copyBtn" class="btn secondary">
+      📋 Копировать
+    </button>
 
+    <div id="result" class="result markdown-body" hidden></div>
 
-<button id="generateBtn" class="btn">
-  ✨ Создать
-</button>
+    <div id="chatBox" class="chat" hidden></div>
 
-<button id="copyBtn" class="btn secondary">
-  📋 Копировать
-</button>
+    <div id="chatInputArea" hidden style="margin-top: 12px;">
+      <label>
+        Ваш запрос
+        <textarea
+          id="chatMessage"
+          placeholder="Например: объясни тему DOM простыми словами (Ctrl + Enter для отправки)"
+        ></textarea>
+      </label>
 
+      <button id="sendBtn" class="btn">
+        🚀 Отправить
+      </button>
+    </div>
 
-<div id="result" class="result" hidden></div>
-
-
-<div id="chatBox" class="chat" hidden></div>
-
-
-<div id="chatInputArea" hidden>
-
-  <label>
-    Ваш запрос
-
-    <textarea
-      id="chatMessage"
-      placeholder="Например: объясни тему DOM простыми словами"
-    ></textarea>
-
-  </label>
-
-  <button id="sendBtn" class="btn">
-    🚀 Отправить
-  </button>
-
-</div>
-
-
-<div id="status" class="status"></div>
-```
-
+    <div id="status" class="status"></div>
   </section>
 
   <div class="foot">
@@ -388,395 +498,211 @@
 </main>
 
 <script>
-
-const WORKER_URL =
-  "https://ai-ustaz-chat.abaeva-shahizat.workers.dev/";
-
+const WORKER_URL = "[https://ai-ustaz-chat.abaeva-shahizat.workers.dev/](https://ai-ustaz-chat.abaeva-shahizat.workers.dev/)";
 
 let currentTool = "";
 let chatHistory = [];
 
-
 const titles = {
-
   plan: "📚 План занятия",
-
   lab: "🧪 Практическая работа",
-
   test: "📝 Тест",
-
   criteria: "🎯 Критерии оценивания",
-
   explain: "👨‍🎓 Объяснить студенту",
-
   chat: "💬 AI-чат"
-
 };
 
+const panel = document.getElementById("panel");
+const title = document.getElementById("title");
+const form = document.getElementById("form");
+const result = document.getElementById("result");
+const chatBox = document.getElementById("chatBox");
+const chatInputArea = document.getElementById("chatInputArea");
+const chatMessage = document.getElementById("chatMessage");
+const generateBtn = document.getElementById("generateBtn");
+const sendBtn = document.getElementById("sendBtn");
+const copyBtn = document.getElementById("copyBtn");
+const status = document.getElementById("status");
+const siteLanguage = document.getElementById("siteLanguage");
+const heroTitle = document.getElementById("heroTitle");
+const heroText = document.getElementById("heroText");
 
-const panel =
-  document.getElementById("panel");
+/* =========================
+   РЕНДЕР MARKDOWN В HTML
+========================= */
 
-const title =
-  document.getElementById("title");
-
-const form =
-  document.getElementById("form");
-
-const result =
-  document.getElementById("result");
-
-const chatBox =
-  document.getElementById("chatBox");
-
-const chatInputArea =
-  document.getElementById("chatInputArea");
-
-const chatMessage =
-  document.getElementById("chatMessage");
-
-const generateBtn =
-  document.getElementById("generateBtn");
-
-const sendBtn =
-  document.getElementById("sendBtn");
-
-const copyBtn =
-  document.getElementById("copyBtn");
-
-const status =
-  document.getElementById("status");
-
-const siteLanguage =
-  document.getElementById("siteLanguage");
-
-const heroTitle =
-  document.getElementById("heroTitle");
-
-const heroText =
-  document.getElementById("heroText");
-
+function renderMarkdown(text) {
+  if (typeof marked !== "undefined") {
+    marked.setOptions({
+      breaks: true,
+      gfm: true
+    });
+    const rawHtml = marked.parse(text);
+    return typeof DOMPurify !== "undefined"
+      ? DOMPurify.sanitize(rawHtml)
+      : rawHtml;
+  }
+  return text;
+}
 
 /* =========================
    КАРТОЧКИ
 ========================= */
 
 document.querySelectorAll(".card").forEach(card => {
-
   card.addEventListener("click", () => {
-
     openTool(card.dataset.tool);
-
   });
-
 });
-
 
 /* =========================
    ОТКРЫТИЕ ИНСТРУМЕНТА
 ========================= */
 
 function openTool(type) {
-
   currentTool = type;
-
   panel.classList.add("show");
-
-  title.textContent =
-    titles[type];
-
+  title.textContent = titles[type];
   form.innerHTML = "";
-
   result.hidden = true;
-
   chatBox.hidden = true;
-
   chatInputArea.hidden = true;
-
   status.textContent = "";
 
-
   if (type === "chat") {
-
-    generateBtn.style.display =
-      "none";
-
-    copyBtn.style.display =
-      "none";
-
+    generateBtn.style.display = "none";
+    copyBtn.style.display = "none";
     chatBox.hidden = false;
-
     chatInputArea.hidden = false;
 
-
     if (chatHistory.length === 0) {
-
       addMessage(
         "ai",
-        "Здравствуйте! 👋 Я AI-Ustaz.\n\n" +
-        "Напишите свой вопрос, и я постараюсь помочь."
+        "Здравствуйте! 👋 Я **AI-Ustaz**.\n\nНапишите свой вопрос, и я помогу подготовить материалы для занятий."
       );
-
     }
-
-
   } else {
-
-    generateBtn.style.display =
-      "inline-block";
-
-    copyBtn.style.display =
-      "inline-block";
-
+    generateBtn.style.display = "inline-block";
+    copyBtn.style.display = "inline-block";
 
     const base = `
-
       <div class="row">
-
         <label>
           Дисциплина
-
-          <input
-            id="subject"
-            placeholder="Например: JavaScript"
-          >
-
+          <input id="subject" placeholder="Например: JavaScript">
         </label>
-
 
         <label>
           Тема
-
-          <input
-            id="topic"
-            placeholder="Например: DOM"
-          >
-
+          <input id="topic" placeholder="Например: DOM">
         </label>
-
       </div>
 
-
-      <div
-        class="row"
-        style="margin-top:12px"
-      >
-
+      <div class="row" style="margin-top:12px">
         <label>
           Курс
-
-          <input
-            id="course"
-            placeholder="3 курс"
-          >
-
+          <input id="course" placeholder="3 курс">
         </label>
-
 
         <label>
           Язык
-
           <select id="language">
-
-            <option value="Русский">
-              Русский
-            </option>
-
-            <option value="Қазақша">
-              Қазақша
-            </option>
-
+            <option value="Русский">Русский</option>
+            <option value="Қазақша">Қазақша</option>
           </select>
-
         </label>
-
       </div>
-
     `;
-
 
     let extra = "";
 
-
     if (type === "explain") {
-
       extra = `
-
-        <label
-          style="display:block;margin-top:12px"
-        >
-
+        <label style="display:block;margin-top:12px">
           Что нужно объяснить
-
           <textarea
             id="question"
             placeholder="Например: объясни тему DOM простыми словами"
           ></textarea>
+        </label>
+      `;
+    }
 
-    </label>
+    if (type === "test") {
+      extra = `
+        <label style="display:block;margin-top:12px">
+          Количество вопросов
+          <input id="count" type="number" min="1" max="50" value="10">
+        </label>
+      `;
+    }
 
-  `;
+    form.innerHTML = base + extra;
+  }
 
-}
-
-
-if (type === "test") {
-
-  extra = `
-
-    <label
-      style="display:block;margin-top:12px"
-    >
-
-      Количество вопросов
-
-      <input
-        id="count"
-        type="number"
-        min="1"
-        max="50"
-        value="10"
-      >
-
-    </label>
-
-  `;
-
-}
-
-
-form.innerHTML =
-  base + extra;
-
-}
-
-panel.scrollIntoView({
-behavior: "smooth"
-});
-
+  panel.scrollIntoView({ behavior: "smooth" });
 }
 
 /* =========================
-ПОЛУЧЕНИЕ ЗНАЧЕНИЯ
+   ПОЛУЧЕНИЕ ЗНАЧЕНИЯ
 ========================= */
 
 function getValue(id) {
-
-const element =
-document.getElementById(id);
-
-return element
-? element.value.trim()
-: "";
-
+  const element = document.getElementById(id);
+  return element ? element.value.trim() : "";
 }
 
 /* =========================
-WORKER
+   WORKER
 ========================= */
 
 async function callWorker(message) {
-
-const response =
-await fetch(
-WORKER_URL,
-{
-method: "POST",
-
+  const response = await fetch(WORKER_URL, {
+    method: "POST",
     headers: {
-      "Content-Type":
-        "application/json"
+      "Content-Type": "application/json"
     },
-
     body: JSON.stringify({
       message: message
     })
+  });
+
+  const text = await response.text();
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    throw new Error("Worker вернул неправильный ответ:\n" + text);
   }
-);
 
+  if (!response.ok) {
+    throw new Error(data.error || "Ошибка Worker: " + response.status);
+  }
 
-const text =
-await response.text();
-
-let data;
-
-try {
-
-
-data =
-  JSON.parse(text);
-
-} catch (error) {
-
-throw new Error(
-  "Worker вернул неправильный ответ:\n" +
-  text
-);
-
-
-}
-
-if (!response.ok) {
-
-
-throw new Error(
-  data.error ||
-  "Ошибка Worker: " +
-  response.status
-);
-
-
-}
-
-return (
-
-
-data.answer ||
-
-data.response ||
-
-data.message ||
-
-data.text ||
-
-"AI не вернул текст ответа."
-
-
-);
-
+  return (
+    data.answer ||
+    data.response ||
+    data.message ||
+    data.text ||
+    "AI не вернул текст ответа."
+  );
 }
 
 /* =========================
-PROMPT
+   PROMPT
 ========================= */
 
 function buildPrompt() {
+  const subject = getValue("subject") || "не указана";
+  const topic = getValue("topic") || "не указана";
+  const course = getValue("course") || "студенты колледжа";
+  const language = getValue("language") || "Русский";
 
-const subject =
-getValue("subject") ||
-"не указана";
-
-const topic =
-getValue("topic") ||
-"не указана";
-
-const course =
-getValue("course") ||
-"студенты колледжа";
-
-const language =
-getValue("language") ||
-"Русский";
-
-if (currentTool === "plan") {
-
-
-return `
-
-
-Ты — AI-Ustaz, помощник преподавателя колледжа.
-
-Создай подробный план занятия.
+  if (currentTool === "plan") {
+    return `
+Ты — AI-Ustaz, помощник преподавателя колледжа (ТиПО).
+Создай подробный поурочный план занятия. Без лишних вступительных фраз сразу переходи к делу.
 
 Дисциплина: ${subject}
 Тема: ${topic}
@@ -784,30 +710,23 @@ return `
 Язык: ${language}
 
 Включи:
-
 1. Цель занятия
-2. Результаты обучения
-3. Этапы занятия с временем
-4. Объяснение темы
+2. Результаты обучения (Знать, Уметь, Владеть)
+3. Этапы занятия с временем (в виде Markdown-таблицы)
+4. Объяснение темы (конспект с примерами)
 5. Практическую работу
 6. Проверку знаний
 7. Рефлексию
 8. Домашнее задание
 
-Ответ должен быть структурированным и удобным для преподавателя.
-
+Ответ должен быть четко структурированным и удобным для преподавателя.
 `;
+  }
 
-}
-
-if (currentTool === "lab") {
-
-
-return `
-
+  if (currentTool === "lab") {
+    return `
 Ты — AI-Ustaz, помощник преподавателя колледжа.
-
-Создай практическую работу.
+Создай практическую работу. Без лишних вступительных фраз сразу переходи к делу.
 
 Дисциплина: ${subject}
 Тема: ${topic}
@@ -815,96 +734,65 @@ return `
 Язык: ${language}
 
 Включи:
-
 1. Цель работы
 2. Ожидаемые результаты
 3. Краткую теорию
 4. Оборудование или программное обеспечение
 5. Пошаговое задание
 6. Контрольные вопросы
-7. Критерии оценивания
-8. Дескрипторы
+7. Критерии оценивания и дескрипторы (в виде таблицы)
 
 Сделай задание понятным студентам колледжа.
-
 `;
+  }
 
-}
+  if (currentTool === "test") {
+    const count = getValue("count") || "10";
 
-if (currentTool === "test") {
-
-
-const count =
-  getValue("count") ||
-  "10";
-
-
-return `
-
-
+    return `
 Ты — AI-Ustaz, помощник преподавателя колледжа.
-
-Создай тест для студентов.
+Создай тест для студентов. Без лишних вступительных фраз сразу переходи к делу.
 
 Дисциплина: ${subject}
 Тема: ${topic}
 Курс: ${course}
 Язык: ${language}
-
 Количество вопросов: ${count}
 
 Для каждого вопроса:
+- сформулируй вопрос;
+- дай 4 варианта ответа (А, Б, В, Г);
+- только один вариант должен быть правильным.
 
-* сформулируй вопрос;
-* дай 4 варианта ответа;
-* только один вариант должен быть правильным.
-
-В конце укажи ключ правильных ответов.
-
+В конце отдельной таблицей укажи ключ правильных ответов.
 `;
+  }
 
-}
-
-if (currentTool === "criteria") {
-
-
-return `
-
+  if (currentTool === "criteria") {
+    return `
 Ты — AI-Ustaz, помощник преподавателя колледжа.
-
-Создай критерии оценивания работы студента.
+Создай критерии оценивания работы студента. Без лишних вступительных фраз сразу переходи к делу.
 
 Дисциплина: ${subject}
 Тема: ${topic}
 Курс: ${course}
 Язык: ${language}
 
-Создай систему оценивания на 100 баллов.
-
+Создай систему оценивания на 100 баллов в виде таблицы.
 Для каждого критерия укажи:
+- критерий;
+- конкретные дескрипторы (что именно должен выполнить студент);
+- максимальное количество баллов.
 
-* количество баллов;
-* критерий;
-* конкретные дескрипторы;
-* что должен выполнить студент.
-
-В конце добавь шкалу интерпретации результата.
-
+В конце добавь шкалу перевода баллов в оценку (5, 4, 3, 2).
 `;
+  }
 
-}
+  if (currentTool === "explain") {
+    const question = getValue("question") || "Объясни тему простыми словами.";
 
-if (currentTool === "explain") {
-
-const question =
-  getValue("question") ||
-  "Объясни тему простыми словами.";
-
-
-return `
-
+    return `
 Ты — AI-Ustaz, помощник преподавателя колледжа.
-
 Объясни студенту тему простым и понятным языком.
 
 Дисциплина: ${subject}
@@ -913,339 +801,158 @@ return `
 Язык: ${language}
 
 Запрос:
-
 ${question}
 
 Структура ответа:
-
 1. Простое определение
-2. Объяснение
+2. Объяснение на жизненной аналогии
 3. Практический пример
-4. Типичная ошибка
+4. Типичная ошибка студентов
 5. Небольшое задание для самопроверки
-
-Не используй слишком сложные термины без объяснения.
-
 `;
+  }
 
-}
-
-return "";
-
+  return "";
 }
 
 /* =========================
-СОЗДАТЬ
+   СОЗДАТЬ
 ========================= */
 
-generateBtn.addEventListener(
-"click",
-async () => {
+generateBtn.addEventListener("click", async () => {
+  const prompt = buildPrompt();
+  if (!prompt) return;
 
-const prompt =
-  buildPrompt();
+  result.hidden = false;
+  result.innerHTML = "<p>⏳ AI-Ustaz готовит ответ...</p>";
+  status.textContent = "Подключение к AI...";
+  generateBtn.disabled = true;
 
-
-if (!prompt) {
-  return;
-}
-
-
-result.hidden = false;
-
-result.textContent =
-  "⏳ AI-Ustaz готовит ответ...";
-
-status.textContent =
-  "Подключение к AI...";
-
-generateBtn.disabled =
-  true;
-
-
-try {
-
-  const answer =
-    await callWorker(prompt);
-
-
-  result.textContent =
-    answer;
-
-
-  status.textContent =
-    "✅ Ответ получен.";
-
-} catch (error) {
-
-  result.textContent =
-    "❌ Ошибка:\n\n" +
-    error.message;
-
-
-  status.textContent =
-    "Ошибка соединения.";
-
-  console.error(error);
-
-} finally {
-
-  generateBtn.disabled =
-    false;
-
-}
-
-}
-);
+  try {
+    const answer = await callWorker(prompt);
+    result.innerHTML = renderMarkdown(answer);
+    status.textContent = "✅ Ответ получен.";
+  } catch (error) {
+    result.textContent = "❌ Ошибка:\n\n" + error.message;
+    status.textContent = "Ошибка соединения.";
+    console.error(error);
+  } finally {
+    generateBtn.disabled = false;
+  }
+});
 
 /* =========================
-ЧАТ
+   ЧАТ
 ========================= */
 
-sendBtn.addEventListener(
-"click",
-sendChat
-);
+sendBtn.addEventListener("click", sendChat);
 
 async function sendChat() {
+  const message = chatMessage.value.trim();
+  if (!message) return;
 
-const message =
-chatMessage.value.trim();
+  chatMessage.value = "";
+  addMessage("user", message);
 
-if (!message) {
-return;
-}
+  const loading = addMessage("ai", "🤖 AI-Ustaz печатает...");
+  sendBtn.disabled = true;
 
-chatMessage.value = "";
+  try {
+    const history = chatHistory
+      .slice(-10)
+      .map(item => item.role + ": " + item.content)
+      .join("\n");
 
-addMessage(
-"user",
-message
-);
-
-const loading =
-addMessage(
-"ai",
-"🤖 AI-Ustaz печатает..."
-);
-
-sendBtn.disabled =
-true;
-
-try {
-
-const history =
-  chatHistory
-    .slice(-10)
-    .map(item =>
-      item.role +
-      ": " +
-      item.content
-    )
-    .join("\n");
-
-
-const prompt = `
-
+    const prompt = `
 Ты — AI-Ustaz, помощник преподавателя колледжа.
-
 Отвечай понятно, грамотно и практически.
-
-Если пользователь пишет по-русски —
-отвечай по-русски.
-
-Если пользователь пишет по-казахски —
-отвечай по-казахски.
+Если пользователь пишет по-русски — отвечай по-русски.
+Если пользователь пишет по-казахски — отвечай по-казахски.
 
 История:
-
 ${history}
 
 Новый запрос:
-
 ${message}
-
 `;
 
+    const answer = await callWorker(prompt);
+    loading.remove();
 
-const answer =
-  await callWorker(prompt);
+    addMessage("ai", answer);
 
-
-loading.remove();
-
-
-addMessage(
-  "ai",
-  answer
-);
-
-
-chatHistory.push({
-  role: "user",
-  content: message
-});
-
-
-chatHistory.push({
-  role: "assistant",
-  content: answer
-});
-
-
-} catch (error) {
-
-loading.remove();
-
-
-addMessage(
-  "ai",
-  "❌ Ошибка:\n" +
-  error.message
-);
-
-
-console.error(error);
-
-} finally {
-
-sendBtn.disabled =
-  false;
-
-}
-
+    chatHistory.push({ role: "user", content: message });
+    chatHistory.push({ role: "assistant", content: answer });
+  } catch (error) {
+    loading.remove();
+    addMessage("ai", "❌ Ошибка:\n" + error.message);
+    console.error(error);
+  } finally {
+    sendBtn.disabled = false;
+  }
 }
 
 /* =========================
-СООБЩЕНИЕ В ЧАТЕ
+   СООБЩЕНИЕ В ЧАТЕ
 ========================= */
 
 function addMessage(type, text) {
+  const message = document.createElement("div");
+  message.className = "chat-message " + (type === "user" ? "chat-user" : "chat-ai markdown-body");
 
-const message =
-document.createElement("div");
+  if (type === "ai") {
+    message.innerHTML = renderMarkdown(text);
+  } else {
+    message.textContent = text;
+  }
 
-message.className =
-"chat-message " +
-(
-type === "user"
-? "chat-user"
-: "chat-ai"
-);
+  chatBox.appendChild(message);
+  chatBox.scrollTop = chatBox.scrollHeight;
 
-message.textContent =
-text;
-
-chatBox.appendChild(
-message
-);
-
-chatBox.scrollTop =
-chatBox.scrollHeight;
-
-return message;
-
+  return message;
 }
 
 /* =========================
-КОПИРОВАНИЕ
+   КОПИРОВАНИЕ
 ========================= */
 
-copyBtn.addEventListener(
-"click",
-async () => {
+copyBtn.addEventListener("click", async () => {
+  if (result.hidden) return;
 
-if (result.hidden) {
-  return;
-}
-
-
-try {
-
-  await navigator.clipboard.writeText(
-    result.textContent
-  );
-
-
-  status.textContent =
-    "📋 Скопировано.";
-
-} catch (error) {
-
-  status.textContent =
-    "❌ Не удалось скопировать.";
-
-}
-
-
-}
-);
+  try {
+    await navigator.clipboard.writeText(result.innerText);
+    status.textContent = "📋 Отформатированный текст скопирован.";
+  } catch (error) {
+    status.textContent = "❌ Не удалось скопировать.";
+  }
+});
 
 /* =========================
-CTRL + ENTER
+   CTRL + ENTER
 ========================= */
 
-chatMessage.addEventListener(
-"keydown",
-event => {
-
-
-if (
-  event.key === "Enter" &&
-  event.ctrlKey
-) {
-
-  event.preventDefault();
-
-  sendChat();
-
-}
-
-
-}
-);
+chatMessage.addEventListener("keydown", event => {
+  if (event.key === "Enter" && event.ctrlKey) {
+    event.preventDefault();
+    sendChat();
+  }
+});
 
 /* =========================
-ЯЗЫК
+   ЯЗЫК
 ========================= */
 
-siteLanguage.addEventListener(
-"change",
-() => {
+siteLanguage.addEventListener("change", () => {
+  if (siteLanguage.value === "kk") {
+    heroTitle.textContent = "Оқытушының интеллектуалды көмекшісі";
+    heroText.textContent = "AI көмегімен сабақ жоспарларын, практикалық жұмыстарды, тесттерді және бағалау критерийлерін жасаңыз.";
+  } else {
+    heroTitle.textContent = "Интеллектуальный ассистент преподавателя";
+    heroText.textContent = "Создавайте планы занятий, практические работы, тесты и критерии оценивания с помощью AI.";
+  }
+});
 
-
-if (
-  siteLanguage.value === "kk"
-) {
-
-  heroTitle.textContent =
-    "Оқытушының интеллектуалды көмекшісі";
-
-  heroText.textContent =
-    "AI көмегімен сабақ жоспарларын, практикалық жұмыстарды, тесттерді және бағалау критерийлерін жасаңыз.";
-
-} else {
-
-  heroTitle.textContent =
-    "Интеллектуальный ассистент преподавателя";
-
-  heroText.textContent =
-    "Создавайте планы занятий, практические работы, тесты и критерии оценивания с помощью AI.";
-
-}
-
-
-}
-);
-
-/* =========================
-ЗАПУСК
-========================= */
-
-console.log(
-"✅ AI-Ustaz запущен"
-);
-
+console.log("✅ AI-Ustaz запущен");
 </script>
 
 </body>
